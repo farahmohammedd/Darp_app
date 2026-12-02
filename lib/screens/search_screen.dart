@@ -41,108 +41,132 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  DropdownButtonFormField(
-                    decoration: InputDecoration(
-                      labelText: 'origin'.tr(),
-                      border: const OutlineInputBorder(),
-                    ),
-                    items: cities
-                        .map(
-                          (city) => DropdownMenuItem(
-                            value: city,
-                            child: Text(city.tr()),
-                          ),
-                        )
-                        .toList(),
-
-                    onChanged: (value) {
-                      setState(() {
-                        origin = value;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField(
-                    decoration: InputDecoration(
-                      labelText: 'destination'.tr(),
-                      border: const OutlineInputBorder(),
-                    ),
-                    items: cities
-                        .map(
-                          (city) => DropdownMenuItem(
-                            value: city,
-                            child: Text(city.tr()),
-                          ),
-                        )
-                        .toList(),
-
-                    onChanged: (value) {
-                      setState(() {
-                        destination = value;
-                      });
-                    },
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (value) {
-                      if (value == origin) {
-                        return 'error_same_city'.tr();
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-
-                  const SizedBox(height: 16),
-                  InkWell(
-                    onTap: () {
-                      showDatePicker(
-                        context: context,
-                        initialDate: date ?? DateTime.now(),
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime.now().add(const Duration(days: 365)),
-                      ).then((selectedDate) {
-                        if (selectedDate != null) {
-                          setState(() {
-                            date = selectedDate;
-                          });
-                        }
-                      });
-                    },
-                    child: InputDecorator(
-                      isEmpty: date == null,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    DropdownButtonFormField(
                       decoration: InputDecoration(
-                        labelText: 'date'.tr(),
+                        labelText: 'origin'.tr(),
                         border: const OutlineInputBorder(),
-                        suffixIcon: const Icon(Icons.calendar_today),
                       ),
-                      child: Text(
-                        date == null
-                            ? ''
-                            : '${date!.day}/${date!.month}/${date!.year}',
+                      items: cities
+                          .map(
+                            (city) => DropdownMenuItem(
+                              value: city,
+                              child: Text(city.tr()),
+                            ),
+                          )
+                          .toList(),
+
+                      onChanged: (value) {
+                        setState(() {
+                          origin = value;
+                        });
+                      },
+                      validator: (value) {
+                        if (value == null) {
+                          return 'required_field'.tr();
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField(
+                      decoration: InputDecoration(
+                        labelText: 'destination'.tr(),
+                        border: const OutlineInputBorder(),
+                      ),
+                      items: cities
+                          .map(
+                            (city) => DropdownMenuItem(
+                              value: city,
+                              child: Text(city.tr()),
+                            ),
+                          )
+                          .toList(),
+
+                      onChanged: (value) {
+                        setState(() {
+                          destination = value;
+                        });
+                      },
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) {
+                        if (value == null) {
+                          return 'required_field'.tr();
+                        }
+
+                        if (value == origin) {
+                          return 'error_same_city'.tr();
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    FormField<DateTime>(
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) {
+                        if (date == null) {
+                          return 'required_field'.tr();
+                        }
+                        return null;
+                      },
+                      builder: (field) => InkWell(
+                        onTap: () {
+                          showDatePicker(
+                            context: context,
+                            initialDate: date ?? DateTime.now(),
+                            firstDate: DateTime.now(),
+                            lastDate: DateTime.now().add(
+                              const Duration(days: 365),
+                            ),
+                            initialEntryMode: DatePickerEntryMode.calendarOnly,
+                          ).then((selectedDate) {
+                            if (selectedDate != null) {
+                              setState(() {
+                                date = selectedDate;
+                                field.didChange(selectedDate);
+                              });
+                            }
+                          });
+                        },
+                        child: InputDecorator(
+                          isEmpty: date == null,
+                          decoration: InputDecoration(
+                            labelText: 'date'.tr(),
+                            border: const OutlineInputBorder(),
+                            suffixIcon: const Icon(Icons.calendar_today),
+                            errorText: field.errorText,
+                          ),
+                          child: Text(
+                            date == null
+                                ? ''
+                                : '${date!.day}/${date!.month}/${date!.year}',
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                print('كله تمام');
-              }
-            },
-            child: Text('search_trip'.tr()),
-          ),
-        ],
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                if (_formKey.currentState!.validate()) {
+                  print('كله تمام');
+                }
+              },
+              child: Text('search_trip'.tr()),
+            ),
+          ],
+        ),
       ),
     );
   }
