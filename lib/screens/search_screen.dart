@@ -160,7 +160,14 @@ class _SearchScreenState extends State<SearchScreen> {
             ElevatedButton(
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  print('كله تمام');
+                  Navigator.of(context).pushNamed(
+                    '/trips',
+                    arguments: {
+                      'origin': origin,
+                      'destination': destination,
+                      'date': date,
+                    },
+                  );
                 }
               },
               child: Text('search_trip'.tr()),
