@@ -1,7 +1,9 @@
+import 'package:booking_app/screens/passenger_screen.dart';
 import 'package:booking_app/screens/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:booking_app/screens/trips_screen.dart';
+import 'package:booking_app/screens/seat_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,9 +30,13 @@ class MyApp extends StatelessWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       title: 'Darb',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 58, 77, 183))),
       home: const SearchScreen(),
-      routes: {'/trips': (context) => const TripsScreen()},
+      routes: {
+        '/trips': (context) => const TripsScreen(),
+        '/seats': (context) => const SeatScreen(),
+        '/passengers': (context) => const PassengerScreen(),
+      },
     );
   }
 }
