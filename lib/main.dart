@@ -1,3 +1,4 @@
+import 'package:booking_app/screens/booking_summary_screen.dart';
 import 'package:booking_app/screens/passenger_screen.dart';
 import 'package:booking_app/screens/search_screen.dart';
 import 'package:flutter/material.dart';
@@ -30,12 +31,17 @@ class MyApp extends StatelessWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       title: 'Darb',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 58, 77, 183))),
+      theme: ThemeData(
+        colorScheme: .fromSeed(
+          seedColor: const Color.fromARGB(255, 58, 77, 183),
+        ),
+      ),
       home: const SearchScreen(),
       routes: {
         '/trips': (context) => const TripsScreen(),
         '/seats': (context) => const SeatScreen(),
         '/passengers': (context) => const PassengerScreen(),
+        '/summary': (context) => const BookingSummaryScreen(),
       },
     );
   }

@@ -11,6 +11,16 @@ class PassengerScreen extends StatefulWidget {
 
 class _PassengerScreenState extends State<PassengerScreen> {
   final formKey = GlobalKey<FormState>();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +45,7 @@ class _PassengerScreenState extends State<PassengerScreen> {
                     child: Column(
                       children: [
                         Text(
-                          '${'seat_selection'.tr()}: ${seats.join(', ')}',
+                          '${'seats_selected'.tr()}: ${seats.join(', ')}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -43,7 +53,7 @@ class _PassengerScreenState extends State<PassengerScreen> {
                         ),
 
                         Text(
-                          '${'trip_details'.tr()}: ${trip.originKey.tr()} to ${trip.destinationKey.tr()}',
+                          '${'trip_details'.tr()}: ${trip.originKey.tr()} → ${trip.destinationKey.tr()}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -68,6 +78,7 @@ class _PassengerScreenState extends State<PassengerScreen> {
                         labelText: 'name'.tr(),
                         border: const OutlineInputBorder(),
                       ),
+                      controller: nameController,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
 
                       validator: (value) {
@@ -90,6 +101,7 @@ class _PassengerScreenState extends State<PassengerScreen> {
                         labelText: 'email'.tr(),
                         border: const OutlineInputBorder(),
                       ),
+                      controller: emailController,
                       keyboardType: TextInputType.emailAddress,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
 
@@ -112,6 +124,7 @@ class _PassengerScreenState extends State<PassengerScreen> {
                         labelText: 'phone'.tr(),
                         border: const OutlineInputBorder(),
                       ),
+                      controller: phoneController,
                       keyboardType: TextInputType.phone,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) {
@@ -128,11 +141,27 @@ class _PassengerScreenState extends State<PassengerScreen> {
                       },
                     ),
                     ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (formKey.currentState!.validate()) {
                           // Proceed with booking
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('success'.tr())),
+                            SnackBar(
+                              content: Text('success'.tr()),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                          await Future.delayed(const Duration(seconds: 1));
+                          if (!context.mounted) return;
+                          await Navigator.pushNamed(
+                            context,
+                            '/summary',
+                            arguments: {
+                              'trip': trip,
+                              'seats': seats,
+                              'name': nameController.text,
+                              'email': emailController.text,
+                              'phone': phoneController.text,
+                            },
                           );
                         }
                       },
